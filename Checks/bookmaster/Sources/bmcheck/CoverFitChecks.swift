@@ -13,6 +13,8 @@ func runCoverFitChecks() {
     check("art of the board's own shape loses nothing", lost(400, 600) == 0)
     check("a trade paperback (0.64) fills a 2:3 book", fills(640, 1000))
     check("a mass-market (0.62) fills", fills(620, 1000))
+    check("a 3:5 jacket (0.60) fills", fills(600, 1000))
+    check("a 3:4 jacket (0.75) fills", fills(750, 1000))
     check("a thin crop of a tall jacket (0.70) fills", fills(700, 1000))
     check("square audiobook art is shown whole", !fills(1000, 1000))
     check("square art would lose a third", abs(lost(1000, 1000) - 1.0 / 3) < 1e-9, String(format: "%.3f", lost(1000, 1000)))

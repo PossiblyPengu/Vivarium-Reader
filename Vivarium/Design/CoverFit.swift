@@ -5,8 +5,11 @@ import Foundation
 /// wide comic spread — is shown whole instead, on its own blurred colour, because filling would cut a third of it:
 /// the first letter of the title, the last of the author's name.
 enum CoverFit {
-    /// The most of the art, as a fraction of it, that filling the board may crop.
-    static let tolerance = 0.08
+    /// The most of the art, as a fraction of it, that filling the board may crop: a jacket's own trim, plus the common
+    /// 3:5 (0.60) and 3:4 (0.75) covers, which are still book-shaped and would otherwise sit inset on a dark blurred
+    /// border — on a dark cover that reads as a book out of line with its row. A letter-size page (0.77) and a square
+    /// audiobook cover (1.0) are still shown whole.
+    static let tolerance = 0.12
 
     /// The fraction of the art that filling the board would crop (0 when they are the same shape).
     static func cropped(artWidth: Double, artHeight: Double, boardWidth: Double, boardHeight: Double) -> Double {
