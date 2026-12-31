@@ -367,6 +367,9 @@ struct BookGrid: View {
                     ForEach(books) { book in
                         bookCell(book, hasTextVersion: textVersions.contains(book.id) || companions[book.id] == false,
                                  hasAudioVersion: companions[book.id] == true)
+                            // the row stretches every cell to its tallest; pin the tile to the top so a shorter book's
+                            // cover and name sit on the row's line rather than centred (lower) under its neighbours
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     }
                 }
             }
@@ -604,6 +607,7 @@ struct BookGrid: View {
                 .font(.ptSerif(.footnote))
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.primary)
             Text(book.author.isEmpty ? (book.series ?? "") : book.author)
                 .font(.caption2)
